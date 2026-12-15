@@ -7,20 +7,38 @@
 // from the command palette.
 [
   {
-    "context": "Editor && vim_mode == normal && vim_operator == none && !VimWaiting",
+    "context": "Editor && vim_operator == none && !VimWaiting",
     "bindings": {
-      "ctrl-b": "workspace::ToggleLeftDock", // Disable Ctrl+W in normal mode
-      "ctrl-w": "pane::CloseActiveItem", // Disable Ctrl+W in normal mode
-      "ctrl-pageup": "pane::ActivatePreviousItem", // Disable Ctrl+W in normal mode
-      "ctrl-pagedown": "pane::ActivateNextItem", // Disable Ctrl+W in normal mode
-      "ctrl-1": "workspace::ActivatePaneLeft", 
-      "ctrl-2": "workspace::ActivatePaneRight"
+      "ctrl-b": "workspace::ToggleLeftDock", // Disable Ctrl+W in normal mode// Navigation
+      "ctrl-shift-b": "workspace::ToggleRightDock", // Disable Ctrl+W in normal mode// Navigation
+      "ctrl-w h": "workspace::ActivatePaneLeft",
+      "ctrl-w j": "workspace::ActivatePaneDown",
+      "ctrl-w k": "workspace::ActivatePaneUp",
+      "ctrl-w l": "workspace::ActivatePaneRight",
+      "ctrl-w w": "workspace::ActivateNextPane",
+  
+      // Splitting
+      "ctrl-w v": "pane::SplitVertical",
+      "ctrl-w s": "pane::SplitHorizontal",
+  
+      // Closing
+      "ctrl-w c": "pane::CloseActiveItem",
+      "ctrl-w o": "workspace::CloseInactiveTabsAndPanes",
+  
+  
+      // Moving panes
+      "ctrl-w shift-h": "workspace::MovePaneLeft",
+      "ctrl-w shift-j": "workspace::MovePaneDown",
+      "ctrl-w shift-k": "workspace::MovePaneUp",
+      "ctrl-w shift-l": "workspace::MovePaneRight"
     }
   },
   {
-      "context": "Terminal",
-      "bindings": {
-        "ctrl-w": "pane::CloseActiveItem"
-      }
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-w": "pane::CloseActiveItem",
+      "ctrl-shift-b": "workspace::ToggleRightDock", // Disable Ctrl+W in normal mode// Navigation
     }
+  }
 ]
+

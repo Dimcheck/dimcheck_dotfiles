@@ -8,6 +8,34 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 
 {
+  "cli_default_open_behavior": "existing_window",
+  "agent_servers": {
+    "your_agent": {
+      "type": "custom",
+      "command": "path_to_executable"
+    }
+  },
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "diff_view_style": "unified",
+  "agent_ui_font_size": 13.0,
+  "ui_font_family": ".ZedSans",
+  "buffer_font_weight": 400.0,
+  "buffer_line_height": "comfortable",
+  "buffer_font_family": "JetBrainsMono Nerd Font Mono",
+  "edit_predictions": {
+    "provider": "zed"
+  },
   "lsp_highlight_debounce": 575,
   "diagnostics": {
     "lsp_pull_diagnostics": {
@@ -30,6 +58,7 @@
 
   // Use zed commit editor
   "terminal": {
+    "dock": "right",
     "line_height": "standard",
     "font_family": "FiraMono Nerd Font",
     "env": {
@@ -42,13 +71,10 @@
     "enabled": true,
     "coloring": "indent_aware"
   },
-  "features": {
-    "edit_prediction_provider": "zed"
-  },
 
   "soft_wrap": "editor_width",
-  "ui_font_size": 15,
-  "buffer_font_size": 13,
+  "ui_font_size": 13.0,
+  "buffer_font_size": 12.0,
   "theme": {
     "mode": "system",
     "light": "Catppuccin Mocha",
@@ -67,31 +93,84 @@
     "terminal.background": "#2f343e44"
   },
 
-
   // LOCAL LLM SETUP
   "language_models": {
     "ollama": {
-      "api_url": "http://192.168.0.200:11434",
-      "auto_discover": true,
-      "context_window": 16000,
+      "api_url": "http://192.168.0.196:11434",
+      "auto_discover": false,
+      "context_window": 120000,
+      "available_models": [
+        {
+          "name": "lfm3:latest",
+          "display_name": "Slave LFM3 *Tiny*",
+          "max_tokens": 120000,
+          "supports_tools": true,
+          "supports_thinking": true,
+          "supports_images": true
+        },      {
+          "name": "granite4.1:3b",
+          "display_name": "Slave Granite-4.1 *Tiny*",
+          "max_tokens": 120000,
+          "supports_tools": true,
+          "supports_thinking": true,
+          "supports_images": false
+        },
+        {
+          "name": "granite4.1:8b",
+          "display_name": "Slave Granite-4.1 *Small*",
+          "max_tokens": 120000,
+          "supports_tools": true,
+          "supports_thinking": true,
+          "supports_images": false
+        },
+        {
+          "name": "eriktonon/qwen3.6-moe-uncensored:iq3",
+          "display_name": "Slave Qwen3.6 *Uncensored*",
+          "max_tokens": 120000,
+          "supports_tools": true,
+          "supports_thinking": true,
+          "supports_images": true
+        },
+        {
+          "name": "eriktonon/qwen3.8-uncensored:27b",
+          "display_name": "Slave Qwen3.8 *Uncensored*",
+          "max_tokens": 120000,
+          "supports_tools": true,
+          "supports_thinking": false,
+          "supports_images": true
+        },
+      ]
     }
   },
   
   "agent": {
-    "default_model": {
-      "provider": "ollama",
-      "model": "qwen3.5:27b-int4",
-      "enable_thinking": true
+    "profiles": {
+     "custom": {
+      "name": "Custom",
+      "tools": {},
+      "enable_all_context_servers": false,
+      "context_servers": {}
+     }
     },
     "dock": "right",
+    "inline_assistant_model": {
+      "provider": "ollama",
+      "model": "eriktonon/qwen3.6-moe-uncensored:iq3",
+      "enable_thinking": true
+    },
+  
     "tool_permissions": {
       "default": "allow"
     },
+  
     "default_profile": "ask",
+    "default_model": {
+      "provider": "ollama",
+      "model": "eriktonon/qwen3.6-moe-uncensored:iq3",
+      "enable_thinking": false
+    }
   },
-  // LOCAL LLM SETUP
- 
- 
+  
   "file_scan_exclusions": [
     "**/.git",
     "**/.svn",
@@ -125,10 +204,10 @@
     },
     "Python": {
       "language_servers": ["ruff", "pylsp"],
-      "format_on_save": "on"
+      "format_on_save": "off"
     }
   },
-
+  
   "lsp": {
     "pylsp": {
       "settings": {
@@ -148,7 +227,7 @@
       }
     }
   },
-
+  
   // File syntax highlighting
   "file_types": {
     "Dockerfile": ["Dockerfile", "Dockerfile.*"],
